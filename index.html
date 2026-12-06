@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BIR ZUM — qulay va tez taksi buyurtma qilish xizmati">
+  <title>BIR ZUM — Taksi xizmati</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="BIR ZUM bosh sahifa"><span class="brand-mark">BZ</span><span>BIR <b>ZUM</b></span></a>
+    <nav class="nav">
+      <a href="#cars" data-i18n="navCars">Mashinalar</a>
+      <a href="#how" data-i18n="navHow">Qanday ishlaydi</a>
+      <a href="#contact" data-i18n="navContact">Aloqa</a>
+    </nav>
+    <div class="header-right">
+      <label class="language-label" for="language" data-i18n="language">Til</label>
+      <select id="language" aria-label="Choose language">
+        <option value="">Tilni tanlang</option>
+        <option value="uz">O‘zbekcha</option>
+        <option value="ru">Русский</option>
+        <option value="en">English</option>
+      </select>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">Siz istagan manzilga</span></div>
+        <h1 data-i18n="heroTitle">Safaringizni<br><em>bir zumda</em> boshlang.</h1>
+        <p data-i18n="heroText">Qulay avtomobilni tanlang, manzilingizni kiriting va yo‘lingizga chiqing.</p>
+        <a class="hero-button" href="#cars"><span data-i18n="chooseCar">Mashina tanlash</span><span>↗</span></a>
+        <div class="hero-note"><span class="note-icon">✦</span><span data-i18n="heroNote">Tezkor. Qulay. Ishonchli.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-glow"></div>
+        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85" alt="Zamonaviy avtomobil">
+        <div class="floating-card"><span class="floating-icon">⌁</span><div><b data-i18n="rideReady">Safarga tayyor</b><small data-i18n="rideSub">O‘zingizga mos avtomobil</small></div></div>
+        <div class="visual-tag">BIR ZUM <span>•</span> TAXI</div>
+      </div>
+    </section>
+
+    <section class="cars-section" id="cars">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="pulse"></span><span data-i18n="fleet">BIZNING AVTOPARK</span></div><h2 data-i18n="carsTitle">Siz uchun tanlangan <em>avtomobillar</em></h2></div>
+        <p id="countryNote" data-i18n="chooseLanguage">Avtomobillarni ko‘rish uchun avval tilni tanlang.</p>
+      </div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">◎</div>
+        <h3 data-i18n="emptyTitle">Avval tilni tanlang</h3>
+        <p data-i18n="emptyText">Tanlangan tilga mos davlat avtomobillari shu yerda ko‘rinadi.</p>
+      </div>
+      <div class="car-grid" id="carGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="simple">ODDIY VA QULAY</span></div>
+      <h2 data-i18n="howTitle">Uch qadamda <em>yo‘lingizda.</em></h2>
+      <div class="steps">
+        <article class="step"><span>01</span><div class="step-icon">⌕</div><h3 data-i18n="step1Title">Tilni tanlang</h3><p data-i18n="step1Text">O‘zingizga qulay tilni belgilang va shu hudud avtomobillarini ko‘ring.</p></article>
+        <article class="step"><span>02</span><div class="step-icon">▣</div><h3 data-i18n="step2Title">Avtomobil tanlang</h3><p data-i18n="step2Text">Avtoparkdan o‘zingizga mos avtomobilni tanlang.</p></article>
+        <article class="step"><span>03</span><div class="step-icon">↗</div><h3 data-i18n="step3Title">Buyurtma bering</h3><p data-i18n="step3Text">Telefon raqamingiz va manzilingizni kiriting.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact"><a class="brand" href="#"><span class="brand-mark">BZ</span><span>BIR <b>ZUM</b></span></a><p data-i18n="footerText">Har bir manzilga — bir zumda.</p><small>© 2026 BIR ZUM. <span data-i18n="rights">Barcha huquqlar himoyalangan.</span></small></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-symbol">BZ</div>
+      <div class="eyebrow"><span class="pulse"></span><span data-i18n="booking">BUYURTMA</span></div>
+      <h2 id="modalTitle" data-i18n="modalTitle">Safaringizni band qiling</h2>
+      <p class="modal-desc" data-i18n="modalDesc">Buyurtmani davom ettirish uchun ma’lumotlaringizni kiriting.</p>
+      <form id="bookingForm">
+        <label for="phone" data-i18n="phoneLabel">Telefon raqam</label>
+        <input id="phone" name="phone" type="tel" placeholder="+998 90 123 45 67" required minlength="7" autocomplete="tel">
+        <label for="address" data-i18n="addressLabel">Olib ketish manzili</label>
+        <textarea id="address" name="address" rows="3" placeholder="Manzilingizni kiriting..." required></textarea>
+        <div class="selected-car" id="selectedCar"></div>
+        <button class="submit-button" type="submit"><span data-i18n="confirm">Buyurtmani tasdiqlash</span><span>↗</span></button>
+        <p class="form-note" data-i18n="privacyNote">Demo shakl: ma’lumotlar hech qayerga yuborilmaydi.</p>
+      </form>
+      <div class="success-message" id="successMessage" role="status"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
